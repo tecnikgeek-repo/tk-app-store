@@ -44,13 +44,24 @@ def chiama(metodo, url, corpo=None, dati=None, tipo="application/json"):
     TOK = TOK or gettone()
     if corpo is not None:
         dati = json.dumps(corpo).encode()
-    r = urllib.request.Request(url, data=dati, method=metodo, headers={"Authorization": "Bearer " + TOK, "Content-Type": tipo})
-    try:
-        with urllib.request.urlopen(r, timeout=600) as risposta:
-            testo = risposta.read()
-            return json.loads(testo) if testo.strip() else {}
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"Google Play: {metodo} {url.split('/applications/')[-1]} -> {e.code}\n{e.read().decode()[:1500]}")
+    # Google risponde ogni tanto 429/500/502/503/504 per pochi secondi: si riprova fino a 5 volte (10, 20, 40, 80 s).
+    for tentativo in range(5):
+        r = urllib.request.Request(url, data=dati, method=metodo, headers={"Authorization": "Bearer " + TOK, "Content-Type": tipo})
+        try:
+            with urllib.request.urlopen(r, timeout=600) as risposta:
+                testo = risposta.read()
+                return json.loads(testo) if testo.strip() else {}
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and tentativo < 4:
+                time.sleep(10 * 2 ** tentativo)
+                continue
+            raise SystemExit(f"Google Play: {metodo} {url.split('/applications/')[-1]} -> {e.code}\n{e.read().decode()[:1500]}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            # il caricamento dell'aab non si ripete alla cieca: potrebbe essere arrivato lo stesso
+            if tentativo < 4 and tipo == "application/json":
+                time.sleep(10 * 2 ** tentativo)
+                continue
+            raise SystemExit(f"Google Play: {metodo} {url.split('/applications/')[-1]} -> rete non raggiungibile ({e})")
 
 
 def stato(pacchetto):
