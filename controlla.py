@@ -32,10 +32,12 @@ APP = {
     "tk-desk": ("tk-desk-app", "it.pietrodefilippis.tkdesk", "6829889038"),
     "tk-tv": ("tk-tv-app", "it.pietrodefilippis.tktv", "6829889330"),
     "tk-pietro": ("tk-pietro-app", "it.pietrodefilippis.tkpietro", "6829889095"),
+    "tk-note": ("tk-note-app", "it.pietrodefilippis.tknote", "6842535582"),
     "triburba": ("triburba-app", "it.triburba.app", "6832613390"),
 }
 # su App Store non ancora uscite: la prima pubblicazione resta a mano (serve il video per i revisori)
-PRIMA_VOLTA_APPLE = {"tk-foto": "prima pubblicazione su App Store ferma: serve il video su un iPhone con iOS 17"}
+PRIMA_VOLTA_APPLE = {"tk-foto": "prima pubblicazione su App Store ferma: serve il video su un iPhone con iOS 17",
+                     "tk-note": "prima pubblicazione su App Store: serve il video registrato su un iPhone"}
 VALIDI_APPLE = ("READY_FOR_SALE", "WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE",
                 "PENDING_APPLE_RELEASE", "PROCESSING_FOR_APP_STORE", "READY_FOR_DISTRIBUTION")
 
