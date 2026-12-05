@@ -1,20 +1,28 @@
-# tk-app-store
+<!-- README generato da Dropbox/CLAUDE/dev/agpl-rollout/readme/genera_readme_interno.py: modificare lì -->
+<div align="center">
 
-Script comuni con cui le app TK (tk-pdf, tk-foto, tk-acconti, tk-clienti, tk-ftp, tk-iscrizioni, tk-desk, tk-tv, l'app del blog, triburba) si pubblicano da sole su **Google Play** e **App Store** a ogni versione nuova.
+<img src="docs/vetrina.png" alt="tk-app-store: Un push su main, e l'app è negli store." width="100%">
 
-Un push su `main` con un numero di versione nuovo in `pubspec.yaml` fa partire tre compilazioni:
+<br><br>
 
-| Workflow | Cosa fa |
-|---|---|
-| `android.yml` | APK per l'aggiornamento interno |
-| `play.yml` | .aab firmato → `play_carica.py` → canale di produzione di Google Play, inviato in revisione |
-| `ios.yml` | `ios_invia.py --serve` (salta tutto se la build c'è già) → archivio firmato → TestFlight → `ios_invia.py` → revisione App Store |
 
-Se il numero di versione non cambia, nessuno store riceve niente.
 
-- `play_carica.py`: API di Google Play con l'account di servizio (segreto `PLAY_JSON`).
-- `ios_invia.py`: API di App Store Connect (segreti `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`).
-- `note.py`: note di rilascio ricavate dai commit della versione in corso.
-- `controlla.py`: controllo quotidiano che `main`, Google Play e App Store abbiano la stessa versione.
+<a href="COPYING"><img alt="Licenza AGPL-3.0" src="https://img.shields.io/badge/licenza-AGPL--3.0-16a34a?style=for-the-badge"></a> <img alt="Google Play" src="https://img.shields.io/badge/Google%20Play-automatico-01875f?style=for-the-badge&logo=googleplay&logoColor=white"> <img alt="App Store" src="https://img.shields.io/badge/App%20Store-automatico-0d96f6?style=for-the-badge&logo=appstore&logoColor=white">
 
-Licenza GNU AGPL-3.0 (file `COPYING`), come le app.
+<br>
+
+### Gli script con cui le app TK si pubblicano da sole su Google Play e App Store.
+
+Un numero di versione nuovo in `pubspec.yaml` e un push su `main`: l'app parte per la revisione su entrambi gli store, con le note scritte dai commit.
+
+</div>
+
+---
+
+---
+
+<div align="center">
+
+<sub>Realizzato da <a href="https://pietrodefilippis.it">TecnikGeek</a></sub>
+
+</div>
